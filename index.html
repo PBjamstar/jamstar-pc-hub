@@ -12,7 +12,7 @@
 body{background:radial-gradient(900px 500px at 85% -5%,#1b3a6b55,transparent 60%),radial-gradient(700px 500px at 0% 40%,#3a1b6b44,transparent 60%),var(--bg);color:var(--text);font:17px/1.6 system-ui,Segoe UI,Inter,sans-serif}
 a{color:var(--a)}
 nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;padding:14px max(20px,calc(50% - 560px));background:rgba(7,13,26,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none;margin-right:auto}nav .brand img{width:30px;height:30px;border-radius:8px}
+nav .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none;margin-right:auto}nav .brand img{width:30px;height:30px;border-radius:8px}
 nav a.l{color:var(--muted);text-decoration:none;font-size:15px}nav a.l:hover{color:var(--text)}
 .btn{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b));color:#04121f;font-weight:800;padding:13px 28px;border-radius:12px;text-decoration:none;box-shadow:0 10px 40px -10px #19c3ff88;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}nav .btn{padding:8px 18px;font-size:14px}
@@ -30,6 +30,7 @@ video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000
 .note{background:var(--card);border-left:4px solid var(--a);border-radius:10px;padding:16px 20px;color:var(--muted);font-size:15.5px;margin-top:18px}.note b{color:var(--text)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-top:8px;font-size:15.5px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:60px 20px 40px}
+@media(max-width:640px){nav{gap:12px;padding:12px 16px}nav a.l{display:none}nav .btn{padding:8px 16px}.hero{padding:44px 0 24px}}
 </style></head><body>
 <nav><a class="brand" href="#"><img src="icon.png" alt="">Jamstar PC Hub</a><a class="l" href="#features">Features</a><a class="l" href="#demo">Demo</a><a class="l" href="#faq">FAQ</a><a class="btn dl" href="https://github.com/PBjamstar/jamstar-pc-hub/releases/latest">Download</a></nav>
 <main>
