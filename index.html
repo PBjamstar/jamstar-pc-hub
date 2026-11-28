@@ -134,13 +134,14 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 (async function(){
   const rel=document.getElementById('rel');
   try{
-    const r=await fetch('https://api.github.com/repos/PBjamstar/jamstar-pc-hub/releases?per_page=4',{headers:{Accept:'application/vnd.github+json'}});
+    const r=await fetch('https://api.github.com/repos/PBjamstar/jamstar-pc-hub/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}});
     if(!r.ok) throw 0; const list=(await r.json()).filter(x=>!x.draft&&!x.prerelease);
     if(!list.length) throw 0;
+    const total=list.reduce((n,x)=>n+(x.assets||[]).filter(a=>/\.exe$/i.test(a.name)).reduce((m,a)=>m+(a.download_count||0),0),0);
     const first=list[0], exe=(first.assets||[]).find(a=>/\.exe$/i.test(a.name));
     if(exe) document.querySelectorAll('.dl').forEach(a=>a.href=exe.browser_download_url);
-    document.getElementById('meta').textContent='Version '+String(first.tag_name||'').replace(/^v/,'')+' · Windows 10 / 11 · 64-bit'+(exe?' · '+Math.round(exe.size/1048576)+' MB':'')+' · free';
-    rel.innerHTML=list.map(x=>'<div class="r"><h4>'+esc(x.name||x.tag_name)+' <small>'+new Date(x.published_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+'</small></h4>'+(x.body&&x.body.trim()?'<p>'+esc(x.body.trim().slice(0,600))+'</p>':'')+'</div>').join('');
+    document.getElementById('meta').textContent='Version '+String(first.tag_name||'').replace(/^v/,'')+' · Windows 10 / 11 · 64-bit'+(exe?' · '+Math.round(exe.size/1048576)+' MB':'')+' · free'+(total>0?' · '+total.toLocaleString()+' download'+(total===1?'':'s'):'');
+    rel.innerHTML=list.slice(0,4).map(x=>'<div class="r"><h4>'+esc(x.name||x.tag_name)+' <small>'+new Date(x.published_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+'</small></h4>'+(x.body&&x.body.trim()?'<p>'+esc(x.body.trim().slice(0,600))+'</p>':'')+'</div>').join('');
   }catch(e){rel.innerHTML='<div class="r"><p>See all versions on the <a href="https://github.com/PBjamstar/jamstar-pc-hub/releases">releases page</a>.</p></div>'}
 })();
 </script></body></html>
